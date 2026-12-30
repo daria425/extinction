@@ -2,7 +2,7 @@
 
 I would like to do an AI Art project surrounded on the idea of extinction.
 
-The aim is to use an image of a fossil (e.g a T-rex) and have the model generate versions of hat the animal may have looked like from the fossil. I would like to run multiple iterations and will later composite them in a video editing software, so smooth transitions between images are not necessary, as a matter of fact I'd rather they be different.
+The aim is to use an image of a fossil (e.g a T-rex) and have the model generate versions of what the animal may have looked like from the fossil. I would like to run multiple iterations and will later composite them in a video editing software, so smooth transitions between images are not necessary, as a matter of fact I'd rather they be different.
 
 I have two ideas, which can be built separately, they are loosely developed but should have enough to get going. Verify feasibility of each so that we don't run into crap in the middle of something.
 
@@ -32,14 +32,29 @@ I think both of these can be done on a rented runpod GPU (need to check size + a
 
 ## Phase 1: Gather images (Claude in the cloud, reviewed by Daria)
 
-- Target 100 usable images for the first test, a few hundred if the look is promising.
-- Only species whose extinction was mainly caused by humans, e.g. quagga, Steller's sea cow, thylacine, great auk, dodo, passenger pigeon, Carolina parakeet, bluebuck, Caribbean monk seal.
-- Sources: Wikimedia Commons, Biodiversity Heritage Library, Smithsonian Open Access, other open museum collections. Public domain or CC only. Follow each site's API and rate limits.
+- Target 200 usable images for the first test.
+- Only these species, whose extinction was mainly caused by humans:
+  - Quagga
+  - Western black rhinoceros
+  - Steller's sea cow
+  - Thylacine
+  - Great auk
+  - Dodo
+  - Passenger pigeon
+  - Carolina parakeet
+  - Bluebuck
+  - Caribbean monk seal
+  - Tasmanian emu
+  - Tarpan
+  - Falkland Islands wolf
+  - Moa
+  - Pinta Island tortoise
+- No species should make up more than 15% of the set (max 30 of 200). If a species runs short, spread the gap across the others and report the final count per species.
+- Sources: any site (museum collections, GBIF, Wikimedia Commons, Internet Archive, Flickr Commons, etc), as long as the image is public domain or CC licensed for reuse, since the dataset is public. Follow each site's API and rate limits.
 - Whole animal visible, one main subject, plain background preferred, at least 512px on the short side. No skeletons, maps, stamps, AI-generated images or near-duplicates.
 - Save originals in one folder per species, plus `manifest.csv`: filename, species, type (photo / illustration / taxidermy), source URL, author, licence, reviewed (blank).
-- Also gather 10-20 fossil images in a separate `fossils/` folder. These are test inputs, never training data.
 - Output: images, manifest and a contact sheet per species for quick review.
-- Storage: a **private Hugging Face dataset** named `extinction-images`, uploaded using `HF_ACCESS_TOKEN`. Images never go in git (this repo is public).
+- Storage: a **public Hugging Face dataset** named `daria425/extinction-images`, uploaded using `HF_ACCESS_TOKEN`. Images never go in git (this repo is public).
 - Start with a pilot of 10 images, uploaded end to end, then stop for review before gathering the rest.
 
 ## Phase 2: Prepare pairs
@@ -50,7 +65,7 @@ I think both of these can be done on a rented runpod GPU (need to check size + a
 ## Phase 3: Small training test
 
 - RunPod, 24GB GPU (RTX 3090 $0.50/hr or 4090 $0.89/hr secure cloud, checked 2026-12-30, stock low).
-- Train on the ~100 images, save checkpoints along the way, run every fossil through each one.
+- Train on the ~200 images, save checkpoints along the way, run every fossil through each one.
 - Rough guess: 1-3 hours per run, $5-15 total with retries.
 - **Stop and look:** is it interesting enough to continue?
 

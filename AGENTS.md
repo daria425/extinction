@@ -1,0 +1,63 @@
+# Extinction
+
+I would like to do an AI Art project surrounded on the idea of extinction.
+
+The aim is to use an image of a fossil (e.g a T-rex) and have the model generate versions of hat the animal may have looked like from the fossil. I would like to run multiple iterations and will later composite them in a video editing software, so smooth transitions between images are not necessary, as a matter of fact I'd rather they be different.
+
+I have two ideas, which can be built separately, they are loosely developed but should have enough to get going. Verify feasibility of each so that we don't run into crap in the middle of something.
+
+## 1. Custom trained pix2pix (First priority)
+
+I would like to train pix2pix image to image model a few hundred photos of animals that have suffered from HUMAN made extinction (e.g Quagga, Steller's sea cow) paired with their edge outlines. Then I would feed it the image of a fossil and essentially see what is cooked. If we get any interesting output I'd like to generate variants.
+
+I don't have a set of images just yet and I'd rather not store it all on my laptop so we should think this through
+
+## 2. Stable Diffusion 1.4 or 1.5 (Lower priority)
+
+I would like to run SD 1.4 or 1.5 over multiple iterations, changing the seed and other parameters relevant to image variance.
+
+I think both of these can be done on a rented runpod GPU (need to check size + approximate cost)
+
+---
+
+# Plan
+
+**Status:** pix2pix first, Stable Diffusion deferred. Abstract/eerie output is fine, this is an experiment.
+
+## Decisions
+
+- Illustrations, taxidermy and museum specimens are OK in the training set, not just photos. Several species have few or no photos (Steller's sea cow: none, quagga: one live animal).
+- pix2pix gives roughly one output per input, so variety comes from feeding it **different fossils** (plus different checkpoints, edge settings and crops).
+- For Stable Diffusion, variety comes from **parameters** (seed, prompt, strength, etc).
+
+## Phase 1: Gather images (Claude in the cloud, reviewed by Daria)
+
+- Target 100 usable images for the first test, a few hundred if the look is promising.
+- Only species whose extinction was mainly caused by humans, e.g. quagga, Steller's sea cow, thylacine, great auk, dodo, passenger pigeon, Carolina parakeet, bluebuck, Caribbean monk seal.
+- Sources: Wikimedia Commons, Biodiversity Heritage Library, Smithsonian Open Access, other open museum collections. Public domain or CC only. Follow each site's API and rate limits.
+- Whole animal visible, one main subject, plain background preferred, at least 512px on the short side. No skeletons, maps, stamps, AI-generated images or near-duplicates.
+- Save originals in one folder per species, plus `manifest.csv`: filename, species, type (photo / illustration / taxidermy), source URL, author, licence, reviewed (blank).
+- Also gather 10-20 fossil images in a separate `fossils/` folder. These are test inputs, never training data.
+- Output: images, manifest and a contact sheet per species for quick review.
+- Storage: a **private Hugging Face dataset** named `extinction-images`, uploaded using `HF_ACCESS_TOKEN`. Images never go in git (this repo is public).
+- Start with a pilot of 10 images, uploaded end to end, then stop for review before gathering the rest.
+
+## Phase 2: Prepare pairs
+
+- Drop rejected images, crop/pad to square, resize to 256px, generate edges, save as side-by-side pairs.
+- Run the same edge step on the fossils and compare them with the training edges before paying for a GPU.
+
+## Phase 3: Small training test
+
+- RunPod, 24GB GPU (RTX 3090 $0.50/hr or 4090 $0.89/hr secure cloud, checked 2026-12-30, stock low).
+- Train on the ~100 images, save checkpoints along the way, run every fossil through each one.
+- Rough guess: 1-3 hours per run, $5-15 total with retries.
+- **Stop and look:** is it interesting enough to continue?
+
+## Phase 4: Scale up
+
+- More images, more fossils, maybe 512px. Export stills for video editing.
+
+## Deferred: Stable Diffusion 1.5
+
+- img2img plus ControlNet to follow the fossil's shape, sweeping seed and other parameters.

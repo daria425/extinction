@@ -6,13 +6,13 @@ The aim is to use an image of a fossil (e.g a T-rex) and have the model generate
 
 I have two ideas, which can be built separately, they are loosely developed but should have enough to get going. Verify feasibility of each so that we don't run into crap in the middle of something.
 
-## 1. Custom trained pix2pix (First priority)
+## 1. Custom trained pix2pix (Tried, parked)
 
 I would like to train pix2pix image to image model a few hundred photos of animals that have suffered from HUMAN made extinction (e.g Quagga, Steller's sea cow) paired with their edge outlines. Then I would feed it the image of a fossil and essentially see what is cooked. If we get any interesting output I'd like to generate variants.
 
 I don't have a set of images just yet and I'd rather not store it all on my laptop so we should think this through
 
-## 2. Stable Diffusion 1.4 or 1.5 (Lower priority)
+## 2. Stable Diffusion 1.x (Current priority)
 
 I would like to run SD 1.4 or 1.5 over multiple iterations, changing the seed and other parameters relevant to image variance.
 
@@ -22,13 +22,35 @@ I think both of these can be done on a rented runpod GPU (need to check size + a
 
 # Plan
 
-**Status:** pix2pix first, Stable Diffusion deferred. Abstract/eerie output is fine, this is an experiment.
+**Status:** Stable Diffusion first. pix2pix was tried on 2026-12-31 and parked: it followed the outline too closely. Abstract/eerie output is fine, this is an experiment.
 
 ## Decisions
 
 - Illustrations, taxidermy and museum specimens are OK in the training set, not just photos. Several species have few or no photos (Steller's sea cow: none, quagga: one live animal).
 - pix2pix gives roughly one output per input, so variety comes from feeding it **different fossils** (plus different checkpoints, edge settings and crops).
 - For Stable Diffusion, variety comes from **parameters** (seed, prompt, strength, etc).
+- Stable Diffusion results should be loose and a bit "off", not a coloured-in drawing. That's why we use the oldest models (1.1, then 1.4).
+
+# Stable Diffusion plan (current)
+
+- Script: `scripts/dream.py`, img2img, settings at the top.
+- **Locked settings (2026-12-31):** SD 1.1, strength 0.9, CFG 8, ControlNet scribble 0.9, no grain, Euler a sampler.
+- Prompt: Daria's, set in `scripts/dream.py`. No extinct animals for now, in the prompt or as training images.
+- White backgrounds, so the animals are easy to cut out.
+- Input: one image. `inputs/trex-2.png` (T-rex outline) for testing, then a sketch drawn by Daria for the proper run.
+- Rented RunPod GPU rather than an API: RTX 4090, $0.89/hr secure cloud (checked 2026-12-31, stock low). Each test round cost roughly $0.10.
+- Outputs go to the private Hugging Face dataset `daria425/extinction-sd`, never in git.
+
+Test rounds 1-7 on the T-rex outline are done. Next:
+
+1. **Sketch test:** Daria's own sketch with the locked settings, a few seeds.
+2. **Long run:** the same sketch, many seeds.
+
+Not using: grain, CLIP skip, SDXL. Maybe later: IP-Adapter to blend in non-animal textures, the DPM++ 2M SDE sampler, more fossils, upscaling for video.
+
+# pix2pix plan (parked)
+
+Run 1 is done: 162 images, about $0.60 of GPU time. Models and outputs are in the private Hugging Face repo `daria425/extinction-pix2pix`.
 
 ## Phase 1: Gather images (Claude in the cloud, reviewed by Daria)
 
@@ -76,7 +98,3 @@ I think both of these can be done on a rented runpod GPU (need to check size + a
 ## Phase 4: Scale up
 
 - More images, more fossils, maybe 512px. Export stills for video editing.
-
-## Deferred: Stable Diffusion 1.5
-
-- img2img plus ControlNet to follow the fossil's shape, sweeping seed and other parameters.

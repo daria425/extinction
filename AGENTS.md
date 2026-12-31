@@ -50,17 +50,21 @@ I think both of these can be done on a rented runpod GPU (need to check size + a
   - Moa
   - Pinta Island tortoise
 - No species should make up more than 15% of the set (max 30 of 200). If a species runs short, spread the gap across the others and report the final count per species.
-- Sources: any site (museum collections, GBIF, Wikimedia Commons, Internet Archive, Flickr Commons, etc), as long as the image is public domain or CC licensed for reuse, since the dataset is public. Follow each site's API and rate limits.
-- Whole animal visible, one main subject, plain background preferred, at least 512px on the short side. No skeletons, maps, stamps, AI-generated images or near-duplicates.
+- Sources: any site (museum collections, GBIF, Wikimedia Commons, Internet Archive, Flickr Commons, etc), as long as the image is public domain or CC licensed for reuse, in case the dataset is made public again. Follow each site's API and rate limits.
+- Whole animal visible, one main subject, plain background preferred, at least 512px on the short side. No skeletons, maps, stamps or near-duplicates. Avoid AI-generated images, but a few having slipped in is fine.
+- Images showing several views of an animal: save one crop per view, don't keep the original.
 - Save originals in one folder per species, plus `manifest.csv`: filename, species, type (photo / illustration / taxidermy), source URL, author, licence, reviewed (blank).
 - Output: images, manifest and a contact sheet per species for quick review.
-- Storage: a **public Hugging Face dataset** named `daria425/extinction-images`, uploaded using `HF_ACCESS_TOKEN`. Images never go in git (this repo is public).
+- Storage: a **private Hugging Face dataset** named `daria425/extinction-images`, uploaded using `HF_ACCESS_TOKEN`. Images never go in git (this repo is public).
 - Start with a pilot of 10 images, uploaded end to end, then stop for review before gathering the rest.
 
 ## Phase 2: Prepare pairs
 
-- Drop rejected images, crop/pad to square, resize to 256px, generate edges, save as side-by-side pairs.
-- Run the same edge step on the fossils and compare them with the training edges before paying for a GPU.
+1. Claude: drop rejected images, pad to square, resize to 256px, then show 2-3 edge styles on a few animals.
+2. Daria: pick a style, then make the fossil edges by hand in image editing software to match it (square canvas). Start with one fossil, `inputs/trex.jpg`.
+3. Claude: generate edges for all training images in that style, save as side-by-side pairs, upload to the Hugging Face dataset.
+
+- Compare the fossil edges with the training edges by eye before paying for a GPU.
 
 ## Phase 3: Small training test
 

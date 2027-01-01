@@ -28,14 +28,14 @@ from PIL.PngImagePlugin import PngInfo
 # ---- Settings to play with ----
 # Anything in [square brackets] is a list: add values to try them all.
 # Lists multiply, so 3 strengths x 3 guidance values = 9 images.
-PROMPT = "a photograph of a living animal, high detail, realistic, cinematic lighting, clean white background, no floor shadows"
+PROMPT = "a colorized photograph of a living creature, high detail, realistic, soft, clean lighting, clean plain white background"
 # things to keep out of the picture. Just list them, without "no". "" = off
-NEGATIVE = "shadow, watermark, text"
+NEGATIVE = "shadow, watermark, text, logo, stock photo, camera icon"
 MODELS = ["1.1"]                # "1.1" is the roughest, "1.4" a bit cleaner
 # how far to stray from the sketch. 0 = not at all, 1 = ignore it
-STRENGTHS = [0.9]
+STRENGTHS = [0.6]
 # CFG, how hard to push the prompt. Low = dreamy, high = fried
-GUIDANCE = [8]
+GUIDANCE = [10]
 # noise added to the sketch first. 0 = none, 0.3 = plenty
 GRAIN = [0]
 # ControlNet, how hard to hold on to the lines. 0 = off, 0.3 = light, 1 = strict
@@ -54,7 +54,8 @@ REPOS = {
     "1.1": "CompVis/stable-diffusion-v1-1",
     "1.4": "CompVis/stable-diffusion-v1-4",
 }
-CONTROL_REPO = "lllyasviel/control_v11p_sd15_scribble"  # made for rough drawings
+# made for detailed line drawings
+CONTROL_REPO = "lllyasviel/control_v11p_sd15_lineart"
 
 
 def load_model(name):

@@ -34,17 +34,20 @@ I think both of these can be done on a rented runpod GPU (need to check size + a
 # Stable Diffusion plan (current)
 
 - Script: `scripts/dream.py`, img2img, settings at the top.
-- **Locked settings (2026-12-31):** SD 1.1, strength 0.9, CFG 8, ControlNet scribble 0.9, no grain, Euler a sampler.
+- **Locked settings (2027-01-01):** SD 1.1, strength 0.6, CFG 10, ControlNet lineart 0.9, no grain, Euler a sampler.
+- Strength is the main dial: 0.5 stays close to the sketch but nearly colourless, 0.6 is the middle ground, 0.7 and up invents new animals.
 - Prompt: Daria's, set in `scripts/dream.py`. No extinct animals for now, in the prompt or as training images.
 - White backgrounds, so the animals are easy to cut out.
-- Input: one image. `inputs/trex-2.png` (T-rex outline) for testing, then a sketch drawn by Daria for the proper run.
-- Rented RunPod GPU rather than an API: RTX 4090, $0.89/hr secure cloud (checked 2026-12-31, stock low). Each test round cost roughly $0.10.
+- Input: one image, `inputs/elignia.png`, drawn by Daria. `inputs/trex-2.png` was the stand-in for testing.
+- Rented RunPod GPU rather than an API: whichever of the RTX 4090, RTX PRO 4000 or A40 is in stock, $0.57-0.89/hr secure cloud (checked 2027-01-01, stock low). 500 images took about 13 minutes on the A40.
 - Outputs go to the private Hugging Face dataset `daria425/extinction-sd`, never in git.
 
-Test rounds 1-7 on the T-rex outline are done. Next:
+Done: test rounds on the T-rex outline, then six rounds on Daria's sketch (`elignia/round-1` to `round-6`). Round 6 is the long run: 500 images, seeds 0-499, with the locked settings. All six cost about $0.30.
 
-1. **Sketch test:** Daria's own sketch with the locked settings, a few seeds.
-2. **Long run:** the same sketch, many seeds.
+Next:
+
+1. Daria picks favourites by seed number from the round 6 contact sheets.
+2. Upscale the favourites for video.
 
 Not using: grain, CLIP skip, SDXL. Maybe later: IP-Adapter to blend in non-animal textures, the DPM++ 2M SDE sampler, more fossils, upscaling for video.
 

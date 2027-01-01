@@ -38,11 +38,11 @@ I think both of these can be done on a rented runpod GPU (need to check size + a
 - Strength is the main dial: 0.5 stays close to the sketch but nearly colourless, 0.6 is the middle ground, 0.7 and up invents new animals.
 - Prompt: Daria's, set in `scripts/dream.py`. No extinct animals for now, in the prompt or as training images.
 - White backgrounds, so the animals are easy to cut out.
-- Input: one image, `inputs/elignia.png`, drawn by Daria. `inputs/trex-2.png` was the stand-in for testing.
+- Input: one image, `inputs/elginia.png`, drawn by Daria. `inputs/trex-2.png` was the stand-in for testing.
 - Rented RunPod GPU rather than an API: whichever of the RTX 4090, RTX PRO 4000 or A40 is in stock, $0.57-0.89/hr secure cloud (checked 2027-01-01, stock low). 500 images took about 13 minutes on the A40.
 - Outputs go to the private Hugging Face dataset `daria425/extinction-sd`, never in git.
 
-Done: test rounds on the T-rex outline, then six rounds on Daria's sketch (`elignia/round-1` to `round-6`). Round 6 is the long run: 500 images, seeds 0-499, with the locked settings. All six cost about $0.30.
+Done: test rounds on the T-rex outline, then six rounds on Daria's sketch (`elginia/round-1` to `round-6`). Round 6 is the long run: 500 images, seeds 0-499, with the locked settings. All six cost about $0.30.
 
 Next:
 
